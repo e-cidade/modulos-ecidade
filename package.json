@@ -1,0 +1,10 @@
+{
+  "name": "observatorio-ecidade",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080",
+    "update:municipios": "python3 scripts/atualizar-municipios.py"
+  }
+}

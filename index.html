@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mapeamento colaborativo dos softwares de gestão pública nos municípios brasileiros. Descubra onde há evidências de uso do e-Cidade e contribua com fontes públicas.">
+  <meta name="theme-color" content="#142f2c">
+  <title>Observatório e-Cidade · Gestão pública no Brasil</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#municipios">Pular para municípios</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">e</span><span>Observatório <strong>e-Cidade</strong></span></a>
+      <nav aria-label="Navegação principal"><a href="#municipios">Municípios</a><a href="#metodologia">Sobre os dados</a><a href="https://github.com/e-cidade/modulos-ecidade" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> DADOS ABERTOS · MAPEAMENTO COLABORATIVO</p>
+          <h1>A gestão pública,<br>município por município<span>.</span></h1>
+          <p>Quais sistemas movem as cidades brasileiras? Explore os softwares de gestão municipal e ajude a mapear a presença do e-Cidade pelo país.</p>
+          <a class="button light" href="#municipios">Explorar municípios <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="hero-note"><span class="note-icon" aria-hidden="true">◎</span><p>Um retrato em construção.</p><span>Todo registro começa com uma fonte.<br>Cada contribuição amplia o mapa.</span><a href="#metodologia">Conheça a metodologia ↗</a></aside>
+      </div>
+    </section>
+    <div class="container">
+      <section class="stats" aria-label="Panorama nacional" id="stats" aria-busy="true">
+        <div><span class="stat-label">BASE TERRITORIAL</span><strong id="stat-total">—</strong><span>municípios e unidades equivalentes¹</span></div>
+        <div><span class="stat-label">PRESENÇA DO E-CIDADE</span><strong id="stat-ecidade">—</strong><span>com evidência pública de uso</span></div>
+        <div><span class="stat-label">PESQUISA DOCUMENTADA</span><strong id="stat-researched">—</strong><span>com fontes para consultar</span></div>
+        <div><span class="stat-label">PRÓXIMAS DESCOBERTAS</span><strong id="stat-unknown">—</strong><span>ainda sem levantamento</span></div>
+      </section>
+      <section class="states-section" aria-labelledby="states-title">
+        <div class="section-heading"><div><p class="eyebrow">27 UNIDADES DA FEDERAÇÃO</p><h2 id="states-title">Comece por um estado</h2></div><span class="subtle">Selecione uma UF para explorar</span></div>
+        <div id="states" class="states" aria-label="Filtrar por unidade da federação"></div>
+      </section>
+      <section class="listing" id="municipios" aria-labelledby="listing-title">
+        <div class="section-heading"><div><p class="eyebrow">DIRETÓRIO NACIONAL</p><h2 id="listing-title">Encontre um município</h2></div><button id="export" class="button secondary" disabled>↓ Exportar CSV</button></div>
+        <form id="filters" class="filters" role="search">
+          <label class="search-label">Buscar município ou código IBGE<input type="search" id="search" placeholder="Ex.: Niterói, São Paulo, 3303302" autocomplete="off"></label>
+          <label>Estado<select id="uf"><option value="">Todas as UFs</option></select></label>
+          <label>Software<select id="software"><option value="">Todos os softwares</option></select></label>
+          <label>Levantamento<select id="status"><option value="">Todos os registros</option><option value="evidencia">Com evidência de uso</option><option value="indicio">A confirmar</option><option value="nao_pesquisado">Não pesquisado</option></select></label>
+        </form>
+        <div class="results-bar"><p id="results-count" role="status" aria-live="polite">Carregando a base de municípios…</p><button type="button" class="text-button" id="reset">Limpar filtros</button></div>
+        <div id="error" role="alert" class="error" hidden>Não foi possível carregar os dados. Verifique sua conexão e <button id="retry" type="button">tente novamente</button>.</div>
+        <div class="table-wrap"><table><caption class="sr-only">Municípios e softwares de gestão pública identificados</caption><thead><tr><th scope="col">Município / UF</th><th scope="col">Software identificado</th><th scope="col">Levantamento</th><th scope="col">Última consulta</th><th scope="col"><span class="sr-only">Detalhes</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div id="empty" class="empty" hidden><strong>Nenhum município encontrado</strong><p>Tente outro nome ou ajuste os filtros da pesquisa.</p><button class="button secondary" id="empty-reset">Limpar filtros</button></div>
+        <div class="pagination"><span id="page-info"></span><div><button class="button secondary" id="previous" disabled>← Anterior</button><button class="button secondary" id="next" disabled>Próxima →</button></div></div>
+      </section>
+      <section class="contribute"><div><p class="eyebrow">CONHECIMENTO QUE SE CONSTRÓI JUNTO</p><h2>Você conhece a realidade da sua cidade?</h2><p>Informe um software, acrescente uma fonte ou corrija um registro. Sua contribuição passa por revisão e fica disponível para todos.</p></div><a class="button primary" href="https://github.com/e-cidade/modulos-ecidade/issues/new?template=informar-software.yml" target="_blank" rel="noopener noreferrer">Contribuir com o mapa ↗</a></section>
+      <section id="metodologia" class="methodology" aria-labelledby="method-title"><div><p class="eyebrow">TRANSPARÊNCIA DESDE A ORIGEM</p><h2 id="method-title">O que estes dados dizem?</h2><p>Este é um levantamento independente e inicial, não um censo dos softwares em uso. Um município pode utilizar vários sistemas, em órgãos e áreas diferentes.</p><p>¹ A base da <a href="https://servicodados.ibge.gov.br/api/docs/localidades" target="_blank" rel="noopener noreferrer">API de Localidades do IBGE ↗</a> inclui Brasília e Fernando de Noronha como unidades equivalentes. A cópia local permite consultar o diretório sem depender da API.</p><p id="base-date" class="subtle"></p><a href="./data/levantamentos.json" target="_blank" rel="noopener noreferrer">Consultar levantamentos em JSON ↗</a></div><dl><div><dt><span class="badge evidencia">Com evidência</span></dt><dd>Fonte pública descreve o uso ou disponibiliza o sistema. Consulte a data, o órgão e o escopo; isso não garante uso em toda a prefeitura nem continuidade futura.</dd></div><div><dt><span class="badge indicio">A confirmar</span></dt><dd>Menção histórica, anúncio ou outra referência que ainda exige confirmação de uso. Não entra na contagem de presença do e-Cidade.</dd></div><div><dt><span class="badge nao_pesquisado">Não pesquisado</span></dt><dd>Não há levantamento cadastrado. Isso não significa que o município não utilize e-Cidade ou outro software.</dd></div></dl></section>
+    </div>
+  </main>
+  <footer><div class="container footer-inner"><span class="brand">Observatório <strong>e-Cidade</strong></span><span>Fontes públicas. Conhecimento compartilhado.</span><a href="https://github.com/e-cidade/modulos-ecidade/blob/main/README.md">Catálogo de módulos ↗</a></div></footer>
+  <dialog id="details" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">FICHA DO MUNICÍPIO</span><button id="close-dialog" class="icon-button" aria-label="Fechar detalhes">✕</button></div><h2 id="detail-title"></h2><p id="detail-location" class="subtle"></p><div id="detail-records"></div><a id="detail-contribute" class="button primary" target="_blank" rel="noopener noreferrer">Informar ou corrigir software ↗</a></dialog>
+  <noscript><p class="container error">Ative o JavaScript para pesquisar o diretório. Os <a href="./data/municipios.json">municípios</a> e os <a href="./data/levantamentos.json">levantamentos</a> também estão disponíveis em JSON.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: Informar ou corrigir software municipal
+description: Contribua com uma fonte pública sobre um sistema de gestão utilizado por um município.
+title: "[Levantamento] Município / UF"
+body:
+  - type: input
+    id: municipio
+    attributes:
+      label: Município, UF e código IBGE
+      placeholder: "Niterói / RJ — IBGE 3303302"
+    validations:
+      required: true
+  - type: input
+    id: software
+    attributes:
+      label: Software
+      description: Informe o nome do produto, além do fornecedor, se conhecido.
+      placeholder: e-Cidade
+    validations:
+      required: true
+  - type: input
+    id: orgao
+    attributes:
+      label: Órgão e áreas atendidas
+      placeholder: Prefeitura — contabilidade e recursos humanos
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes públicas
+      description: Inclua links de páginas institucionais, portais, contratos ou publicações oficiais e suas datas, quando disponíveis. Evite dados pessoais e credenciais.
+    validations:
+      required: true
+  - type: dropdown
+    id: situacao
+    attributes:
+      label: O que a fonte permite concluir?
+      options:
+        - Evidência de uso
+        - Menção histórica ou implantação a confirmar
+        - Correção de registro existente
+    validations:
+      required: true
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Observações
+      description: Indique substituições, uso parcial, período de vigência ou outras limitações da fonte.
